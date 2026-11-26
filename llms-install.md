@@ -19,7 +19,8 @@ Add this entry to the MCP settings:
 
 ## 2. Authenticate
 
-The server needs a 1lookup.dev account. Requests without credentials return `401` with an OAuth challenge:
+The server connects and lists its tools without credentials. Tool calls need a 1lookup.dev account; without one they
+return `401` with an OAuth challenge:
 
 - Clients that support MCP OAuth open the 1lookup.dev sign-in page. The user signs in and allows access.
 - If the client doesn't support MCP OAuth, ask the user for a 1lookup.dev API key (created at
@@ -33,8 +34,8 @@ To check it works, call `get_account`. It returns the credit balance and costs n
 
 ## Tools
 
-`validate_phone`, `verify_email`, `ip_lookup`, `run_lookup`, `list_products`, `bulk_verify`, `get_account`.
-Use `list_products` to find a product's slug and input schema, then `run_lookup` to run it.
+`validate_phone`, `verify_email`, `lookup_ip`, `run_lookup`, `search_products`, `bulk_submit`, `bulk_status`,
+`get_account`. Use `search_products` to find a product's slug and input fields, then `run_lookup` to run it.
 
 ## Stdio-only clients
 

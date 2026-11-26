@@ -15,17 +15,20 @@ API key and one credit balance.
 
 | Tool | What it does | Credits |
 |---|---|---|
-| `validate_phone` | Line type, carrier, location, Do-Not-Call and spam signals, with a risk assessment | product price |
-| `verify_email` | Syntax, MX, disposable / role / free-provider flags, typo suggestion, deliverability, fraud score | product price |
-| `ip_lookup` | Geolocation, ASN, reverse DNS, VPN / proxy / Tor / hosting signals, fraud score | product price |
+| `validate_phone` | Validity, carrier, line type and risk for a phone number | product price |
+| `verify_email` | Deliverability, catch-all and disposable checks for an email address | product price |
+| `lookup_ip` | Location, ISP and VPN, proxy and Tor flags for an IP address | product price |
 | `run_lookup` | Run any catalog product by slug, such as `company-firmographics` or `sanctions-screening` | product price |
-| `list_products` | The catalog: slug, description, credit price, billing mode and input schema | free |
-| `bulk_verify` | Queue one product over many inputs; credits are reserved up front and unused credits refunded | per row |
-| `get_account` | Organization, credit balance, rate limits and recent usage | free |
+| `search_products` | Find the right product for a task: slugs, input fields and credit prices | free |
+| `bulk_submit` | Run one product over a list of inputs; duplicates are looked up once and failed rows are not charged | per row |
+| `bulk_status` | A bulk job's counts and, once finished, its first rows of results | free |
+| `get_account` | Credit balance, plan and recent usage | free |
 
-Every tool description shows its credit cost on your plan. Lookups that find nothing are free on match-priced products,
-and repeat lookups within 7 days come from cache at no charge. Results have the same JSON shape as the REST API
-(`POST https://api.1lookup.dev/v1/<slug>`).
+Each tool's description shows its credit cost. Lookups that find nothing are free on match-priced products, and
+repeat lookups within 7 days come from cache at no charge (pass `fresh: true` to run one again). Results have the same
+JSON shape as the REST API (`POST https://api.1lookup.dev/v1/<slug>`).
+
+Connecting and listing the tools works without signing in; the first tool call needs the sign-in or an API key.
 
 ## Sign in with OAuth
 

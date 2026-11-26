@@ -9,31 +9,34 @@ The `1lookup` MCP server gives one tool per common check plus a generic runner f
 
 ## Picking a tool
 
-- Phone number: `validate_phone` (line type, carrier, location, Do-Not-Call, spam risk).
-- Email address: `verify_email` (MX, disposable / role / free provider, deliverability, typo suggestion).
-- IP address: `ip_lookup` (location, ASN, VPN / proxy / Tor / hosting).
-- Anything else: call `list_products` with a `search` or `category` filter, read the product's `input_schema`, then
-  call `run_lookup` with `{ "slug": "...", "input": { ... } }`.
-- Many inputs of one kind (a list of emails or phones): `bulk_verify` instead of calling a tool in a loop.
+- Phone number: `validate_phone` (validity, carrier, line type, risk).
+- Email address: `verify_email` (deliverability, catch-all, disposable).
+- IP address: `lookup_ip` (location, ISP, VPN / proxy / Tor flags).
+- Anything else: call `search_products` with what you want to find out in plain words, read the product's `fields`,
+  then call `run_lookup` with `{ "product": "<slug>", "input": { ... } }`.
+- Many inputs of one kind (a list of emails or phones): `bulk_submit`, then `bulk_status` with the returned `job_id`,
+  instead of calling a tool in a loop.
 - Balance or plan questions: `get_account` (free).
 
 ## Cost
 
-- Every lookup spends credits; each tool's description shows the price on the user's plan. `list_products` and
+- Every lookup spends credits; each tool's description shows the price. `search_products`, `bulk_status` and
   `get_account` are free.
 - Lookups that find nothing are free on match-priced products, and the same lookup within 7 days is served from cache
-  at no charge, so don't avoid repeating a lookup to save credits.
-- Before a large `bulk_verify`, tell the user roughly how many credits it will reserve.
+  at no charge. Only pass `fresh: true` when the user needs a re-check, because it costs credits again.
+- Results include `credits_used`. Tell the user what a call cost when it was not free, and before a large bulk job,
+  roughly how many credits it will use.
 
 ## Reading results
 
-Every result has the same shape: `classification` (the main facts), `insights` (detail), and for validation and risk
-products `risk_assessment` and `recommendations`. `found: false` means no match, not an error. Quote the fields the
+Every result has the same shape: `success`, `data` (the result) and `meta` (`credits_used`, `credits_remaining`,
+`cached`, and `found: false` when the source looked and found nothing, which is not an error). Quote the fields the
 user asked about rather than the whole payload.
 
 ## Errors
 
-- `UNAUTHORIZED`: the client isn't signed in. Ask the user to authenticate the connector (OAuth) or add an API key
+- `unauthorized`: the client isn't signed in. Ask the user to sign in to the connector (OAuth) or add an API key
   (`Authorization: Bearer 1lk_live_…`, created at https://1lookup.dev/dashboard).
-- `INSUFFICIENT_CREDITS`: point the user to https://1lookup.dev/pricing.
-- `INVALID_INPUT`: fix the input using the product's `input_schema` and try once more.
+- `insufficient_credits`: point the user to https://1lookup.dev/pricing.
+- `invalid_input`: fix the input using the product's fields from `search_products` and try once more.
+- `not_found` from `run_lookup`: the slug is wrong; the error suggests close matches.
