@@ -1,0 +1,11 @@
+{
+  "name": "1lookup",
+  "version": "1.0.0",
+  "description": "Phone, email, IP, company, registry and social data lookups with 1lookup.dev.",
+  "contextFileName": "skills/1lookup-data/SKILL.md",
+  "mcpServers": {
+    "1lookup": {
+      "httpUrl": "https://mcp.1lookup.dev/mcp"
+    }
+  }
+}

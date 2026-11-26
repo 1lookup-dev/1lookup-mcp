@@ -1,0 +1,26 @@
+{
+  "name": "1lookup",
+  "version": "1.0.0",
+  "description": "Validate phone numbers and emails, look up IPs, enrich contacts and companies, screen registries and run 96 data products with 1lookup.dev.",
+  "author": {
+    "name": "1lookup.dev",
+    "url": "https://1lookup.dev"
+  },
+  "homepage": "https://1lookup.dev/docs/mcp",
+  "repository": "https://github.com/1lookup-dev/1lookup-mcp",
+  "license": "MIT",
+  "keywords": [
+    "phone-validation",
+    "email-verification",
+    "data-enrichment",
+    "ip-lookup",
+    "kyc",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://1lookup.dev/privacy",
+  "icon": ".claude-plugin/icon.png",
+  "displayName": "1lookup.dev",
+  "supportUrl": "mailto:1lookup@volods.com",
+  "termsOfServiceUrl": "https://1lookup.dev/terms",
+  "documentationUrl": "https://1lookup.dev/docs/mcp"
+}

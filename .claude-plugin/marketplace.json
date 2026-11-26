@@ -1,0 +1,15 @@
+{
+  "name": "1lookup",
+  "owner": {
+    "name": "1lookup.dev",
+    "url": "https://1lookup.dev"
+  },
+  "description": "Official 1lookup.dev plugin: phone, email, IP, company, registry and social data lookups for Claude Code.",
+  "plugins": [
+    {
+      "name": "1lookup",
+      "source": "./",
+      "description": "Validate phone numbers and emails, look up IPs, enrich contacts and companies, screen registries and run 96 data products with 1lookup.dev."
+    }
+  ]
+}
